@@ -1,0 +1,34 @@
+import json
+I='file:///home/claude/posts/dec/img/'; FN='file:///home/claude/pdg-daily/fonts/'
+FF=f'<style>@font-face{{font-family:AN;src:url({FN}anton-latin-400-normal.woff2)}}</style>'
+W='width:400px;height:500px;position:relative;overflow:hidden;font-family:M'
+RED='#c8102e'; GRN='#0b6b3a'; CR='#fff6ea'; GD='#f3c969'; BR='#4a2412'
+def box(bg,inner): return f'<div style="{W};background:{bg}">{FF}{inner}</div>'
+def ab(x): return f'<div style="position:absolute;{x}">'
+def an(x,y,txt,sz,col,extra=''): return f'<div style="position:absolute;left:{x}px;top:{y}px;font-family:AN;font-size:{sz}px;line-height:.9;color:{col};{extra}">{txt}</div>'
+def m(x,y,txt,sz,col,w=700,extra=''): return f'<div style="position:absolute;left:{x}px;top:{y}px;font-weight:{w};font-size:{sz}px;line-height:1.2;color:{col};{extra}">{txt}</div>'
+def cake(x,y,w,sh='rgba(40,0,8,.55)'): return f'<img src="{I}cake_cut.png" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;filter:drop-shadow(0 16px 20px {sh})">'
+def bokeh(op=.5): return f'<img src="{I}treebg.jpg" style="position:absolute;inset:0;width:400px;height:500px;object-fit:cover;opacity:{op}">'
+def baub(x,y,w,b=3): return f'<img src="{I}baubles_2.png" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;filter:blur({b}px)">'
+logo=lambda col: f'<div style="position:absolute;left:24px;top:22px;display:flex;align-items:center;gap:7px"><div style="width:22px;height:22px;border-radius:50%;border:2px solid {col};display:flex;align-items:center;justify-content:center;font-family:AN;font-size:11px;color:{col}">A</div><div style="font-family:AN;font-size:15px;letter-spacing:1px;color:{col}">AMA\'S BAKERY</div></div>'
+bar=lambda bg,fg,txt: f'<div style="position:absolute;left:0;right:0;bottom:0;height:44px;background:{bg};display:flex;align-items:center;justify-content:center;gap:8px;color:{fg};font-weight:800;font-size:13px">{txt}</div>'
+WA='<span style="width:18px;height:18px;border-radius:50%;background:#25D366;display:inline-block"></span>'
+redbg=f'linear-gradient(160deg,#d3122f 0%,#9e0a20 55%,#4d0410 100%)'; grnbg=f'linear-gradient(160deg,#0f8a47 0%,#0b6b3a 50%,#03311a 100%)'
+ovR='<div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(211,18,47,.85),rgba(77,4,16,.92))"></div>'
+ovG='<div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(15,138,71,.86),rgba(3,49,26,.94))"></div>'
+# 1 lead with offer
+b1=box(CR, m(24,30,"Ama's<br>Bakery",50,BR,900,'letter-spacing:-2px;line-height:1')+cake(130,190,140,'rgba(0,0,0,.2)')+m(24,410,'Christmas promo: 20% off all cakes this season',11,BR,600)+m(24,440,'Call 000 000 0000',11,BR,600))
+a1=box('#4d0410', bokeh(.6)+ovR+logo(CR)+m(24,70,'CHRISTMAS SPECIAL',12,GD,800,'letter-spacing:3px')+an(20,92,'20%',150,CR)+an(24,228,'OFF ALL CAKES',30,GD,'letter-spacing:1px')+baub(-20,300,60,3)+cake(140,250,250)+bar(GD,BR,WA+'Order on WhatsApp · 000 000 0000'))
+# 2 deadline
+b2=box('#fff', m(24,30,'Christmas<br>cake sale',38,BR,900,'letter-spacing:-1px')+cake(110,170,180,'rgba(0,0,0,.2)')+m(24,420,'Order now · 000 000 0000',12,BR,700))
+a2=box('#03311a', bokeh(.55)+ovG+logo(CR)+an(24,62,'CHRISTMAS',56,CR)+an(24,114,'CAKE SALE',56,GD)+cake(120,175,260)+f'<div style="position:absolute;left:22px;top:330px;transform:rotate(-6deg);background:{RED};color:{CR};padding:10px 14px;border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.35)"><div style="font-family:AN;font-size:26px;line-height:1">ENDS DEC 24</div><div style="font-weight:700;font-size:10px;margin-top:4px">Only 50 cakes left</div></div>'+bar(GD,'#03311a',WA+'Pre-order · 000 000 0000'))
+# 3 festive touch
+b3=box('#fff', m(24,34,'20% off<br>cakes',40,'#333',900)+cake(110,180,180,'rgba(0,0,0,.2)')+m(24,440,"Ama's Bakery · 000 000 0000",12,'#333',700))
+a3=box('#4d0410', bokeh(.7)+ovR+baub(300,10,90,4)+baub(-25,330,70,3)+logo(CR)+m(24,66,'MERRY CHRISTMAS',12,GD,800,'letter-spacing:3px')+an(22,88,'20% OFF',72,CR)+an(24,160,'FESTIVE CAKES',28,GD)+cake(80,215,250)+bar(GD,BR,WA+'000 000 0000'))
+# 4 one way to buy
+b4=box(CR, m(24,30,'Christmas<br>cakes',36,BR,900)+cake(190,100,190,'rgba(0,0,0,.2)')+m(24,300,'Call 0244 000 000 / 0201 000 000<br>WhatsApp 0559 000 000<br>DM us on IG, TikTok, Facebook<br>Visit us in Osu or order online<br>Email: orders@amasbakery',11,BR,600,'line-height:1.55'))
+a4=box('#03311a', bokeh(.55)+ovG+logo(CR)+an(24,62,'CHRISTMAS',52,CR)+an(24,110,'CAKES',52,GD)+cake(150,120,240)+f'<div style="position:absolute;left:24px;right:24px;top:372px;background:{GD};border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 22px rgba(0,0,0,.35)"><span style="width:40px;height:40px;border-radius:50%;background:#25D366;flex:none"></span><div><div style="font-weight:800;font-size:12px;color:#03311a">ORDER ON WHATSAPP</div><div style="font-family:AN;font-size:28px;color:#03311a;line-height:1">000 000 0000</div></div></div>')
+spec=json.load(open('spec.json'))
+spec['cover']['visual']=a1; spec['cover']['visual_back']=b1
+for t,(b,a) in zip(spec['tips'],[(b1,a1),(b2,a2),(b3,a3),(b4,a4)]): t['before']=b; t['after']=a
+json.dump(spec,open('spec.json','w'),indent=1)
