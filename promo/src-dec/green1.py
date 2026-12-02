@@ -15,7 +15,7 @@ html=f'''<div class="a" style="inset:0;background:{GR2}"></div>
  <div style="font-weight:800;font-size:40px;color:{G};margin-bottom:34px">This Christmas,</div>
  <div style="{GB.format(c=G)};font-size:140px"><span style="display:inline-block;transform:scaleY(1.22);transform-origin:left center">GIFT YOUR</span></div>
  <div style="{GB.format(c=G)};font-size:140px;margin-top:40px"><span style="display:inline-block;transform:scaleY(1.22);transform-origin:left center">BRAND A</span></div>
- <div style="{GB.format(c=RD1)};font-size:140px;margin-top:40px;-webkit-text-stroke:6px {RD1};text-shadow:0 0 0 {RD1}"><span style="display:inline-block;transform:scaleY(1.22);transform-origin:left center;background:{G};padding:0 18px;border-radius:10px">GLOW-UP{dot(34).replace(G,GR2)}</span></div>
+ <div style="{GB.format(c=RD1)};font-size:140px;margin-top:40px;-webkit-text-stroke:6px {RD1};text-shadow:0 0 0 {RD1}"><span style="display:inline-block;transform:scaleY(1.22);transform-origin:left center;background:{G};padding:0 18px;border-radius:10px">GLOW-UP<span style="display:inline-block;transform:scaleY(.8197);transform-origin:center bottom">{dot(34).replace(G,GR2)}</span></span></div>
 </div>
 <div class="a" style="left:80px;top:830px;width:520px;font-weight:600;font-size:26px;line-height:1.5;color:{G}">Fresh flyers, festive product visuals and social posts that make customers stop, look and buy.</div>
 <div class="a" style="left:80px;top:1000px;display:flex;gap:12px">
