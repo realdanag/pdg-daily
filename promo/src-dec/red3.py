@@ -4,11 +4,13 @@ chk=f'<span style="width:30px;height:30px;border-radius:50%;background:{G};displ
 items=['Christmas sale flyer','Holiday hours post','New Year greeting','Gift voucher design']
 lst=''.join(f'<div style="display:flex;align-items:center;gap:12px;padding:11px 0;{"border-top:1.5px dashed #ecd6d9;" if i else ""}">{chk}<span style="font-weight:800;font-size:21px;color:{RD1}">{t}</span></div>' for i,t in enumerate(items))
 html=f'''<div class="a" style="inset:0;background:radial-gradient(120% 90% at 30% 20%,#c8142e 0%,{RD1} 35%,#6e0515 75%,{RD2} 100%)"></div>
-{pattern('#fff',.06)}{GRAIN}
+<img class="a" src="{IMG}treebg.jpg" style="left:0;top:0;width:1080px;height:1350px;object-fit:cover;mix-blend-mode:screen;opacity:.85">
+<div class="a" style="inset:0;background:linear-gradient(180deg,rgba(150,10,30,.55) 0%,rgba(150,10,30,.25) 45%,rgba(58,0,10,.35) 100%)"></div>
+{pattern('#fff',.05)}{GRAIN}
 {flake(120,560,40,'#fff',.35)}{flake(960,520,34,'#fff',.3)}{flake(70,1020,28,'#fff',.25)}{flake(560,150,26,'#fff',.25)}
 <div class="a" style="left:0;right:0;top:640px;text-align:center;font-family:GB;font-size:250px;line-height:.9;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.16);transform:scaleY(1.2)">CHRISTMAS</div>
 <div class="a" style="left:0;right:0;top:900px;text-align:center;font-family:GB;font-size:250px;line-height:.9;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.10);transform:scaleY(1.2)">CHRISTMAS</div>
-{el('baubles_0.png','left:-90px;top:500px;width:240px;filter:blur(6px)')}{el('gifts_1.png','left:-60px;bottom:150px;width:200px;filter:blur(4px)')}
+{el('baubles_0.png','left:-90px;top:500px;width:240px;filter:blur(6px)')}
 <div class="a" style="left:80px;top:66px">{logo("navy")}</div>
 <div class="a" style="right:80px;top:70px;border:2px solid rgba(255,255,255,.7);color:#fff;font-weight:700;font-size:20px;padding:12px 22px;border-radius:30px">December 2026</div>
 <div class="a" style="left:0;right:0;top:170px;text-align:center">
@@ -17,7 +19,7 @@ html=f'''<div class="a" style="inset:0;background:radial-gradient(120% 90% at 30
  <div style="{GB};font-size:136px;margin-top:50px"><span style="display:inline-block;transform:scaleY(1.22)">FLYER READY{qmark(30,25)}</span></div>
 </div>
 <img class="a" src="{IMG}santa_cut.png" style="left:180px;top:615px;height:1070px;filter:drop-shadow(0 22px 44px rgba(30,0,6,.6))">
-{el('gifts_0.png','right:24px;bottom:118px;width:235px;filter:drop-shadow(0 18px 30px rgba(30,0,6,.55))')}{el('baubles_2.png','right:-10px;top:520px;width:150px;filter:drop-shadow(0 12px 22px rgba(30,0,6,.5))')}
+{el('baubles_2.png','right:50px;top:975px;width:160px;filter:blur(5px)')}
 <div class="a" style="left:52px;top:820px;width:330px;background:#fff;border-radius:22px;padding:22px 24px 12px;box-shadow:0 26px 60px rgba(30,0,6,.5);transform:rotate(-3deg)">
  <div style="font-weight:800;font-size:15px;letter-spacing:4px;color:#b07a82;margin-bottom:4px">YOUR DECEMBER LIST</div>{lst}
 </div>

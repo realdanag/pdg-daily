@@ -27,7 +27,7 @@ def page(title,body,w=1080,h=1350):
         hm=re.search(r'(?<![-\w])height:(\d+)px',st); wm=re.search(r'(?<![-\w])width:(\d+)px',st)
         if hm and not wm: st+=f';width:{round(int(hm.group(1))*W/H)}px'
         if wm and not hm: st+=f';height:{round(int(wm.group(1))*H/W)}px'
-        n[0]+=1; k=f'im{n[0]}'; rules.append(f'.{k}{{background:url({blob(src)}) center/100% 100% no-repeat}}')
+        n[0]+=1; k=f'im{n[0]}'; rules.append(f'.{k}{{background:url({blob(src)}) center/cover no-repeat}}')
         return f'<div class="{k}" aria-hidden="true" style="position:absolute;{st}"></div>'
     body=re.sub(r'<img class="a" [^>]*>',img,body)
     def bg(m):
