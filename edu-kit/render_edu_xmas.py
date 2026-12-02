@@ -75,8 +75,8 @@ for k, t in enumerate(spec['tips'], 1):
 <div class="h1" style="margin-top:10px">{t["title1"]}<br><span class="l2">{E(t["title2"])}</div>
 <div class="p1" style="margin-top:22px">{t["problem"]}</div><div class="p2" style="margin-top:10px">{t["fix"]}</div></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative">{t.get("deco","")}
- <div><div class="card" style="width:400px;height:500px;filter:saturate(.85)"><div style="transform:none">{t["before"]}</div></div><div style="display:flex;gap:14px;align-items:center;margin-top:20px"><span class="pill" style="background:{"rgba(255,255,255,.12)" if d else "#e3e7ee"};color:{"#fff" if d else "#55607a"}">Before</span><span class="note">{t["before_note"]}</span></div></div>
- <div style="position:relative;z-index:3"><div class="card" style="width:484px;height:605px;box-shadow:0 26px 60px rgba(1,15,33,.32)"><div style="transform:scale(1.21)">{t["after"]}</div></div><div style="display:flex;gap:14px;align-items:center;margin-top:20px"><span class="pill" style="background:var(--pb);color:var(--pt)">After</span><span class="note">{t["after_note"]}</span></div></div>
+ <div><div class="card" style="width:400px;height:500px;filter:saturate(.85)"><div style="transform:none">{t["before"]}</div></div><div style="display:flex;gap:14px;align-items:center;margin-top:20px"><span class="pill" style="background:{"rgba(255,255,255,.12)" if d else "#e3e7ee"};color:{"#fff" if d else "#55607a"}">{spec.get("labels",["Before","After"])[0]}</span><span class="note">{t["before_note"]}</span></div></div>
+ <div style="position:relative;z-index:3"><div class="card" style="width:484px;height:605px;box-shadow:0 26px 60px rgba(1,15,33,.32)"><div style="transform:scale(1.21)">{t["after"]}</div></div><div style="display:flex;gap:14px;align-items:center;margin-top:20px"><span class="pill" style="background:var(--pb);color:var(--pt)">{spec.get("labels",["Before","After"])[1]}</span><span class="note">{t["after_note"]}</span></div></div>
 </div></div>'''
     slides.append(mk())
 r = spec['recap']
