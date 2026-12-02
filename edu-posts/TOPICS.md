@@ -11,9 +11,13 @@
 - 10 · 2026-11-24 · White space is not empty
 - 11 · 2026-11-27 · Most people see it on a phone (designing for small screens)
 - 12 · 2026-11-28 · Stop putting it in the middle (rule of thirds)
-- 13 · 2026-12-02 · One business, one look (consistency across posts)
+- 13 · 2026-12-02 · Make your offer hard to miss (festive sale flyers)
 # Backlog ideas (use in any order, add more):
 - Visual hierarchy: what to read first
 - Choosing a colour palette for your brand
 - Logo dos and don'ts
 - Picking images that sell
+
+# December theme (rest of 2026): festive tips only. Relax, enjoy, have fun this Christmas; businesses: put out offers and festive sales (we design the visuals).
+# Saved for January 2027:
+- One business, one look (consistency across posts) — already built in edu-posts/13 (navy) and edu-posts/13x (red/green)
