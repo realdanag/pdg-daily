@@ -4,7 +4,7 @@ chk=f'<span style="width:30px;height:30px;border-radius:50%;background:{G};displ
 items=['Christmas sale flyer','Holiday hours post','New Year greeting','Gift voucher design']
 lst=''.join(f'<div style="display:flex;align-items:center;gap:12px;padding:11px 0;{"border-top:1.5px dashed #ecd6d9;" if i else ""}">{chk}<span style="font-weight:800;font-size:21px;color:{RD1}">{t}</span></div>' for i,t in enumerate(items))
 html=f'''<div class="a" style="inset:0;background:radial-gradient(120% 90% at 30% 20%,#c8142e 0%,{RD1} 35%,#6e0515 75%,{RD2} 100%)"></div>
-<img class="a" src="{IMG}treebg.jpg" style="left:0;top:0;width:1080px;height:1350px;object-fit:cover;mix-blend-mode:screen;opacity:.85">
+<img class="a" src="{IMG}treebg.jpg" style="left:0;top:0;width:1080px;height:1350px;object-fit:cover;mix-blend-mode:screen;opacity:.42">
 <div class="a" style="inset:0;background:linear-gradient(180deg,rgba(150,10,30,.55) 0%,rgba(150,10,30,.25) 45%,rgba(58,0,10,.35) 100%)"></div>
 {pattern('#fff',.05)}{GRAIN}
 {flake(120,560,40,'#fff',.35)}{flake(960,520,34,'#fff',.3)}{flake(70,1020,28,'#fff',.25)}{flake(560,150,26,'#fff',.25)}
