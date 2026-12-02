@@ -23,6 +23,6 @@ html=f'''<div class="a" style="inset:0;background:{GR2}"></div>
  <span style="border:2px solid {G};color:{G};font-weight:700;font-size:19px;padding:10px 18px;border-radius:30px">Product visuals</span>
  <span style="border:2px solid {G};color:{G};font-weight:700;font-size:19px;padding:10px 18px;border-radius:30px">Websites</span></div>
 {el('gifts_0.png','left:640px;top:600px;width:420px;filter:drop-shadow(0 30px 50px rgba(0,20,8,.7))')}
-{el('baubles_2.png','left:600px;top:1060px;width:100px;filter:drop-shadow(0 12px 22px rgba(0,20,8,.6))')}
+{el('baubles_2.png','left:455px;top:120px;width:110px;filter:blur(5px)')}
 <div class="a" style="left:50%;transform:translateX(-50%);bottom:52px;display:flex;align-items:center;gap:14px;background:{G};color:{GR2};font-weight:900;font-size:25px;border-radius:22px;padding:14px 24px;white-space:nowrap;box-shadow:0 12px 34px rgba(0,20,8,.45);z-index:9">{ic("PH",RD1,G)}+233 (0)50 332 0548<span style="width:1.5px;height:32px;background:rgba(2,36,15,.3)"></span>{ic("IG",GR2,G)}{ic("TT",GR2,G)}{ic("X",GR2,G)}<span style="font-weight:700;font-size:21px">@thedanagstudio</span></div>'''
 render(html,'/home/claude/posts/dec/green1')
