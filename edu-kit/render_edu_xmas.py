@@ -67,7 +67,7 @@ c = spec['cover']
 slides.append(lambda d,i,T: f'''<div style="{COL}"><div><div style="color:#0E7A3A;font-size:22px;letter-spacing:6px;font-weight:900">{spec["kicker"]}</div>
 <div class="h1" style="font-size:96px;margin-top:22px">{c["l1"]}<br><span class="l2">{E(c["l2"])}</div>
 <div class="p1" style="margin-top:26px;max-width:760px">{c["text"]}</div></div>
-<div style="position:relative;height:620px">{c.get("deco","")}<div class="a" style="left:0;top:110px;transform:rotate(-7deg)"><div class="card" style="width:380px;height:475px"><div style="transform:scale(.95)">{c.get("visual_back","")}</div></div></div>
+<div style="position:relative;height:620px">{c.get("deco","")}<div class="a" style="left:0;top:70px;transform:rotate(-7deg)"><div class="card" style="width:380px;height:475px"><div style="transform:scale(.95)">{c.get("visual_back","")}</div></div></div>
 <div class="a" style="right:30px;top:0;transform:rotate(5deg)"><div class="card" style="width:480px;height:600px"><div style="transform:scale(1.2)">{c["visual"]}</div></div></div></div></div>''')
 for k, t in enumerate(spec['tips'], 1):
     def mk(t=t, k=k):
