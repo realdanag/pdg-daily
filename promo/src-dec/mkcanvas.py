@@ -12,7 +12,7 @@ captured={}
 def fake_render(html,out,css=''): captured[out]=html
 C.render=fake_render; C.mark=markc
 import builtins
-for name in ['white1','red1']:
+for name in ['white1','red1','wed']:
     src=open(f'{name}.py').read().replace('from common import *','')
     g=dict(C.__dict__); g['render']=fake_render; g['mark']=markc
     exec(src,g)
@@ -51,10 +51,11 @@ renderVals() {{ return {{}}; }}
 </html>'''
 P='/home/claude/canvas/dec/project/'
 open(P+'Main.dc.html','w').write(page('Stop posting, start designing',captured['/home/claude/posts/dec/white1']))
+open(P+'Wed-greeting.dc.html','w').write(page('Happy Wednesday, halfway there',captured['/home/claude/posts/dec/wed']))
 open(P+'Christmas-flyer.dc.html','w').write(page('Is your Christmas flyer ready',captured['/home/claude/posts/dec/red1']))
 import datetime
 cj={"v":3,"createdOnFiles":{"v":1,"at":datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')},"title":"DANAG STUDIO · December posts","launch":{"view":"canvas"},"pages":[],
- "boards":{"Main.dc.html":{"x":0,"y":0,"w":1080,"h":1350,"title":"Tue 1 Dec · 1pm · Stop posting"},"Christmas-flyer.dc.html":{"x":1160,"y":0,"w":1080,"h":1350,"title":"Tue 1 Dec · 3pm · Christmas flyer"}},
- "order":["Main.dc.html","Christmas-flyer.dc.html"],"notes":{},"designSystems":[]}
+ "boards":{"Main.dc.html":{"x":0,"y":0,"w":1080,"h":1350,"title":"Tue 1 Dec · 1pm · Stop posting"},"Christmas-flyer.dc.html":{"x":1160,"y":0,"w":1080,"h":1350,"title":"Tue 1 Dec · 3pm · Christmas flyer"},"Wed-greeting.dc.html":{"x":2320,"y":0,"w":1080,"h":1350,"title":"Wed 2 Dec · 8:30 · Halfway there"}},
+ "order":["Main.dc.html","Christmas-flyer.dc.html","Wed-greeting.dc.html"],"notes":{},"designSystems":[]}
 json.dump(cj,open(P+'canvas.json','w'),indent=1)
-for f in ['Main.dc.html','Christmas-flyer.dc.html']: print(f,len(open(P+f).read()), 'file://' in open(P+f).read())
+for f in ['Main.dc.html','Christmas-flyer.dc.html','Wed-greeting.dc.html']: print(f,len(open(P+f).read()), 'file://' in open(P+f).read())
