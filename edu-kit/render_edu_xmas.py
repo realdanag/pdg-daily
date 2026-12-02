@@ -67,27 +67,28 @@ c = spec['cover']
 slides.append(lambda d,i,T: f'''<div style="{COL}"><div><div style="color:#0E7A3A;font-size:22px;letter-spacing:6px;font-weight:900">{spec["kicker"]}</div>
 <div class="h1" style="font-size:96px;margin-top:22px">{c["l1"]}<br><span class="l2">{E(c["l2"])}</div>
 <div class="p1" style="margin-top:26px;max-width:760px">{c["text"]}</div></div>
-<div style="position:relative;height:620px"><div class="a" style="left:20px;top:150px;transform:rotate(-7deg)"><div class="card" style="width:340px;height:425px"><div style="transform:scale(.85)">{c.get("visual_back","")}</div></div></div>
+<div style="position:relative;height:620px">{c.get("deco","")}<div class="a" style="left:0;top:110px;transform:rotate(-7deg)"><div class="card" style="width:380px;height:475px"><div style="transform:scale(.95)">{c.get("visual_back","")}</div></div></div>
 <div class="a" style="right:30px;top:0;transform:rotate(5deg)"><div class="card" style="width:480px;height:600px"><div style="transform:scale(1.2)">{c["visual"]}</div></div></div></div></div>''')
 for k, t in enumerate(spec['tips'], 1):
     def mk(t=t, k=k):
         return lambda d,i,T: f'''<div style="{COL}"><div><div class="num">{k:02d}.</div>
 <div class="h1" style="margin-top:10px">{t["title1"]}<br><span class="l2">{E(t["title2"])}</div>
 <div class="p1" style="margin-top:22px">{t["problem"]}</div><div class="p2" style="margin-top:10px">{t["fix"]}</div></div>
-<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative">{t.get("deco","")}
  <div><div class="card" style="width:400px;height:500px;filter:saturate(.85)"><div style="transform:none">{t["before"]}</div></div><div style="display:flex;gap:14px;align-items:center;margin-top:20px"><span class="pill" style="background:{"rgba(255,255,255,.12)" if d else "#e3e7ee"};color:{"#fff" if d else "#55607a"}">Before</span><span class="note">{t["before_note"]}</span></div></div>
- <div><div class="card" style="width:484px;height:605px;box-shadow:0 26px 60px rgba(1,15,33,.32)"><div style="transform:scale(1.21)">{t["after"]}</div></div><div style="display:flex;gap:14px;align-items:center;margin-top:20px"><span class="pill" style="background:var(--pb);color:var(--pt)">After</span><span class="note">{t["after_note"]}</span></div></div>
+ <div style="position:relative;z-index:3"><div class="card" style="width:484px;height:605px;box-shadow:0 26px 60px rgba(1,15,33,.32)"><div style="transform:scale(1.21)">{t["after"]}</div></div><div style="display:flex;gap:14px;align-items:center;margin-top:20px"><span class="pill" style="background:var(--pb);color:var(--pt)">After</span><span class="note">{t["after_note"]}</span></div></div>
 </div></div>'''
     slides.append(mk())
 r = spec['recap']
 ico = ''.join(f'<div style="display:flex;align-items:center;gap:24px;padding:26px 0;border-bottom:1.5px solid rgba(127,140,160,.25)"><span style="width:60px;height:60px;border-radius:50%;background:var(--pb);color:var(--pt);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;flex:none">{j:02d}</span><span style="font-weight:700;font-size:40px">{it}</span></div>' for j, it in enumerate(r['items'], 1))
-slides.append(lambda d,i,T: f'''<div style="{COL}"><div class="h1" style="font-size:88px">{r["l1"]}<br><span class="l2">{E(r["l2"])}</div>
+slides.append(lambda d,i,T: r.get("deco","")+f'''<div style="{COL}"><div class="h1" style="font-size:88px">{r["l1"]}<br><span class="l2">{E(r["l2"])}</div>
 <div>{ico}</div>
 <div style="display:flex;align-items:center;gap:22px"><svg viewBox="0 0 24 24" width="56" height="56"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="p1" style="font-size:34px">Save this for your next design.</span></div></div>''')
 ct = spec['cta']
 ic = lambda k: f'<span style="width:52px;height:52px;border-radius:50%;background:var(--pb);display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="28" height="28" style="color:var(--pt)">{IC[k]}</svg></span>'
-slides.append(lambda d,i,T: f'''<div style="{COL}"><div><div class="h1" style="font-size:112px">{ct["l1"]}<br><span class="l2">{E(ct["l2"])}</div>
+slides.append(lambda d,i,T: f'''<div style="{COL}"><div><div class="h1" style="font-size:{ct.get("size",112)}px">{ct["l1"]}<br><span class="l2">{E(ct["l2"])}</div>
 <div class="p1" style="margin-top:30px;font-size:34px">{ct["text"]}</div></div>
+{('<div style="display:flex;justify-content:space-between">'+''.join(f'<div class="card" style="width:292px;height:365px;box-shadow:0 18px 36px rgba(60,0,10,.25)"><div style="transform:scale(.73)">{g}</div></div>' for g in ct["gallery"])+'</div>') if ct.get("gallery") else ''}
 <div><div style="display:flex;align-items:center;justify-content:space-between;background:{"#FFFFFF" if d else "linear-gradient(135deg,#B20E26,#3A000A)"};border-radius:70px;padding:30px 34px 30px 50px;color:{"#B20E26" if d else "#fff"}">
 <span style="font-weight:800;font-size:34px">Book DANAG STUDIO</span><span style="font-weight:700;font-size:32px">+233 (0)50 332 0548</span></div>
 <div style="margin-top:40px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:30px">{ic("IG")}{ic("TT")}{ic("X")}<span style="margin-left:12px">@thedanagstudio</span></div></div></div>''')
