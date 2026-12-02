@@ -8,7 +8,7 @@ def day(i,d):
 row=''.join(day(i,d) for i,d in enumerate(days))
 html=f'''<div class="a" style="inset:0;background:#fff"></div>
 {mark("position:absolute;right:-60px;top:120px;width:760px;height:700px","rgba(178,14,38,.05)")}
-<img class="a" src="file:///home/claude/posts/dec/img/gift_cut.png" style="left:470px;top:210px;height:1140px">
+<img class="a" src="file:///home/claude/posts/dec/img/gift_cut.png" style="left:395px;top:80px;height:1300px">
 <div class="a" style="left:80px;top:70px">{logo("white",56).replace('#022452',RD1)}</div>
 <div class="a" style="left:80px;top:300px;width:560px">
  <div style="font-family:S;font-size:74px;line-height:1;color:{RD1};margin-bottom:34px;white-space:nowrap">Happy Wednesday</div>
