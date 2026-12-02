@@ -6,7 +6,7 @@ clock=f'''<svg class="a" style="left:430px;top:330px;width:640px;height:640px" v
 html=f'''<div class="a" style="inset:0;background:#fff"></div>
 {pattern(RD1,.025)}
 {flake(950,190,34,RD1,.25)}{flake(60,640,30,RD1,.22)}{flake(980,980,26,RD1,.2)}
-<img class="a" src="{IMG}clockbg_w.jpg" style="left:300px;top:180px;width:860px;height:1147px;object-fit:cover;mix-blend-mode:multiply;opacity:.16;-webkit-mask-image:radial-gradient(ellipse 70% 62% at 60% 50%,#000 55%,transparent 100%)">
+<img class="a" src="{IMG}clockbg_w.jpg" style="left:300px;top:180px;width:860px;height:1147px;object-fit:cover;mix-blend-mode:multiply;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 70% 62% at 60% 50%,#000 55%,transparent 100%)">
 {el('baubles_0.png','right:-80px;top:170px;width:240px;filter:blur(6px)')}
 <div class="a" style="left:80px;top:66px">{logo("white",56).replace('#022452',RD1)}</div>
 <div class="a" style="right:80px;top:70px;background:{RD1};color:#fff;font-weight:700;font-size:20px;padding:12px 22px;border-radius:30px">Christmas countdown</div>
