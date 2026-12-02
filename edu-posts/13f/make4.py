@@ -38,8 +38,8 @@ dotc=lambda c: f'<span style="display:inline-block;width:11px;height:11px;border
 b4='<div style="'+W+';background:linear-gradient(180deg,#ff9800,#f4511e)">'+t(6,24,'CHRISTMAS CAKES',27,'#fff','DejaVu Serif',900,OUT('#7a1a00',2)+'text-shadow:2px 3px 0 #000')+PH(110,70,180,140)+'<div style="position:absolute;left:24px;right:24px;top:222px;font-family:DejaVu Sans;font-weight:700;font-size:12.5px;line-height:1.75;color:#fff">'+dotc('#2196f3')+'Call: 0244 000 000 / 0201 000 000<br>'+dotc('#25D366')+'WhatsApp: 0559 000 000<br>'+dotc('#e1306c')+'Instagram: @amas_bakery_official<br>'+dotc('#000')+'TikTok: @amasbakery1<br>'+dotc('#1877f2')+'Facebook: Ama Bakery Osu<br>'+dotc('#ffeb3b')+'Email: orders@amasbakery.com<br>'+dotc('#fff')+'Visit us: Osu, near the big mango tree<br>'+dotc('#9c27b0')+'Branch 2: 0277 000 000</div>'+'</div>'
 spec=json.load(open('spec.json'))
 B=lambda col,css,bl=4,w=130: f'<img src="{I}bauble_{col}.png" style="position:absolute;{css};width:{w}px;filter:blur({bl}px)">'
-spec['cover']['deco']=B('red','left:290px;top:-40px',4,130)+B('green','left:360px;top:540px',5,58)
-for t,(c1,c2) in zip(spec['tips'],[('green','green'),('red','green'),('red','red'),('red','green')]): t['deco']=B(c1,'left:250px;top:-12px',4,130)+B(c2,'left:-16px;top:70px',5,54)
+spec['cover']['deco']=B('red','left:300px;top:-60px;z-index:4',4,120)+B('green','left:352px;top:548px;z-index:4',5,54)
+for t,(c1,c2) in zip(spec['tips'],[('green','green'),('red','green'),('red','red'),('red','green')]): t['deco']=B(c1,'left:338px;top:-44px;z-index:4',4,116)+B(c2,'left:-34px;top:520px;z-index:4',5,54)
 spec['recap']['deco']=B('green','right:70px;top:150px;z-index:2',5,150)+B('green','right:36px;top:388px;z-index:2',5,58)+f'<img src="{I}cake_cut.png" style="position:absolute;right:34px;bottom:84px;width:300px;z-index:2;filter:drop-shadow(0 22px 26px rgba(30,0,6,.55))">'
 spec['cta']['gallery']=[a1,a2,a3]; spec['cta']['size']=96
 spec['cover']['visual']=a1; spec['cover']['visual_back']=b1
