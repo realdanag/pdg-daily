@@ -11,9 +11,9 @@
 - 10 · 2026-11-24 · White space is not empty
 - 11 · 2026-11-27 · Most people see it on a phone (designing for small screens)
 - 12 · 2026-11-28 · Stop putting it in the middle (rule of thirds)
+- 13 · 2026-12-02 · One business, one look (consistency across posts)
 # Backlog ideas (use in any order, add more):
 - Visual hierarchy: what to read first
 - Choosing a colour palette for your brand
 - Logo dos and don'ts
 - Picking images that sell
-- Consistency builds brand trust
