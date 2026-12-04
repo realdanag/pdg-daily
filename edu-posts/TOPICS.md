@@ -12,6 +12,7 @@
 - 11 · 2026-11-27 · Most people see it on a phone (designing for small screens)
 - 12 · 2026-11-28 · Stop putting it in the middle (rule of thirds)
 - 13 · 2026-12-02 · Make your offer hard to miss (festive sale flyers)
+- 14 · 2026-12-04 · Holiday hours, made clear (festive opening-hours notice)
 # Backlog ideas (use in any order, add more):
 - Visual hierarchy: what to read first
 - Choosing a colour palette for your brand
