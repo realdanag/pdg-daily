@@ -64,7 +64,7 @@ GLOW = '<div class="gl" style="width:820px;height:820px;right:-380px;top:-300px;
 slides = []
 COL = 'position:absolute;left:84px;right:84px;top:118px;bottom:100px;display:flex;flex-direction:column;justify-content:space-evenly'
 c = spec['cover']
-slides.append(lambda d,i,T: f'''<div style="{COL}"><div><div style="color:#0E7A3A;font-size:22px;letter-spacing:6px;font-weight:900">{spec["kicker"]}</div>
+slides.append(lambda d,i,T: f'''<div style="{COL}"><div><div style="color:{"#FFFFFF" if d else "#0E7A3A"};opacity:{.85 if d else 1};font-size:22px;letter-spacing:6px;font-weight:900">{spec["kicker"]}</div>
 <div class="h1" style="font-size:96px;margin-top:22px">{c["l1"]}<br><span class="l2">{E(c["l2"])}</div>
 <div class="p1" style="margin-top:26px;max-width:760px">{c["text"]}</div></div>
 <div style="position:relative;height:620px">{c.get("deco","")}<div class="a" style="left:0;top:70px;transform:rotate(-7deg)"><div class="card" style="width:380px;height:475px"><div style="transform:scale(.95)">{c.get("visual_back","")}</div></div></div>
