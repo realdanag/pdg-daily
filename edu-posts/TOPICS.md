@@ -14,6 +14,7 @@
 - 13 · 2026-12-02 · Make your offer hard to miss (festive sale flyers)
 - 14 · 2026-12-04 · Holiday hours, made clear (festive opening-hours notice)
 - 15 · 2026-12-11 · Price lists that sell (festive price list and packages)
+- 16 · 2026-12-14 · Gift vouchers worth giving (festive gift voucher design)
 # Backlog ideas (use in any order, add more):
 - Visual hierarchy: what to read first
 - Choosing a colour palette for your brand
