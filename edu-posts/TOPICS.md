@@ -17,6 +17,7 @@
 - 16 · 2026-12-14 · Gift vouchers worth giving (festive gift voucher design)
 - 17 · 2026-12-16 · Event flyers that fill seats (festive event flyers)
 - 18 · 2026-12-25 · Festive greetings that still sell (Christmas and New Year greeting posts)
+- 19 · 2026-12-28 · New Year prices, zero panic (announcing price changes)
 # Backlog ideas (use in any order, add more):
 - Visual hierarchy: what to read first
 - Choosing a colour palette for your brand
