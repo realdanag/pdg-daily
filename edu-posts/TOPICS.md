@@ -18,6 +18,7 @@
 - 17 · 2026-12-16 · Event flyers that fill seats (festive event flyers)
 - 18 · 2026-12-25 · Festive greetings that still sell (Christmas and New Year greeting posts)
 - 19 · 2026-12-28 · New Year prices, zero panic (announcing price changes)
+- 20 · 2026-12-30 · Thank-you posts they remember (year-end customer thank-you posts)
 # Backlog ideas (use in any order, add more):
 - Visual hierarchy: what to read first
 - Choosing a colour palette for your brand
