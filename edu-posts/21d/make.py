@@ -99,90 +99,106 @@ slides.append(lambda i, T: f'''<div class="col"><div><div class="ey">THE IDEA</d
 {pc('#fff', INK, INK, '1', 'LAYOUT', 'Swap words, keep the grid', '#a87c00')}
 </div></div>''')
 
-# 3 colours: swatches with connectors into three posts
+# Slides 3 to 7 with real work: Danag's client flyers (Scents & Spice, Maison Yusif) and real food photos
+# (Pexels, free licence) for the concept shop Kofi's Kitchen. Spliced into make.py between slide 2 and slide 8.
+A = R / 'portfolio' / 'src' / 'assets'; PH = D / 'photos'
+def u(p): return p.as_uri()
+
+def fly(name, w, boxes=(), cap='', r=18, pos='center'):
+    h = round(w * 1.25)
+    bx = ''.join(f'<div class="a" style="left:{x0*100}%;top:{y0*100}%;width:{(x1-x0)*100}%;height:{(y1-y0)*100}%;border:3px dashed {GOLD};border-radius:8px;box-shadow:0 0 0 2px rgba(10,22,48,.35)"></div>' for x0, y0, x1, y1 in boxes)
+    c = f'<div class="lab" style="margin-top:14px;font-size:18px">{cap}</div>' if cap else ''
+    return (f'<div style="width:{w}px"><div style="position:relative;width:{w}px;height:{h}px;border-radius:{r}px;overflow:hidden;box-shadow:0 16px 36px rgba(10,22,48,.2)">'
+            f'<img src="{u(A/(name+".jpg"))}" style="width:100%;height:100%;object-fit:cover;object-position:{pos};display:block">{bx}</div>{c}</div>')
+
+# 3 colours: Scents & Spice palette, connectors into three real flyers
 def s3(i, T):
-    sw = [(G, 60, '#0F3D2E', '#fff', 'Background'), (CR, 30, '#F6ECD9', INK, 'Cards'), (OR, 10, '#F08A24', INK, 'Buttons')]
-    tot = 912 - 2 * 14; x = 0; bars = ''; mids = []
-    for c, p, hx, tc, role in sw:
+    sw = [('#12284A', 'Navy', 'Base', '#fff', 42), ('#FFFFFF', 'White', 'Space', INK, 34), ('#209CFE', 'Sky blue', 'Highlight', INK, 24)]
+    gap = 14; tot = 912 - 2 * gap; x = 0; bars = ''; mids = []
+    for c, nm, role, tc, p in sw:
         w = tot * p / 100
-        bars += (f'<div class="a" style="left:{x}px;top:0;width:{w}px"><div style="font-weight:900;font-size:30px;letter-spacing:-1px">{p}%</div>'
-                 f'<div style="margin-top:10px;height:170px;border-radius:18px;background:{c};border:{"2px solid #e6dcc6" if c==CR else "none"};position:relative">'
-                 f'<span class="a" style="left:18px;bottom:16px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:16px;letter-spacing:2px;color:{tc}">{hx}</span></div></div>')
-        mids.append(x + w / 2); x += w + 14
-    tw, th, g = 292, 330, 18
-    tiles = [tile(tw, th, G, CR, OR, 'Jollof', 'Friday.', 'Order · 000 000 0000', KK, OR, G),
-             tile(tw, th, CR, G, OR, 'Waakye', 'combo.', 'Egg · Gari · Wele', KK, G, OR),
-             tile(tw, th, G, CR, OR, 'Order', 'now.', '', KK, OR, G, extra=f'<div class="a" style="left:18px;right:18px;bottom:18px;height:44px;border-radius:12px;background:{OR};color:{G};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px">000 000 0000</div>')]
-    tx = [tw / 2, tw + g + tw / 2, 2 * (tw + g) + tw / 2]
-    targets = [(tx[0], 356), (tx[1], 356), (tx[2], 356)]
-    lines = ''.join(f'<path d="M{m} 214 C{m} 290,{tx_} 280,{tx_} {ty}" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="6 6"/><circle cx="{m}" cy="214" r="6" fill="{INK}"/><circle cx="{tx_}" cy="{ty}" r="8" fill="#fff" stroke="{INK}" stroke-width="3"/>'
-                    for m, (tx_, ty) in zip(mids, targets))
+        bars += (f'<div class="a" style="left:{x}px;top:0;width:{w}px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:900;font-size:26px;letter-spacing:-.5px">{nm}</span><span class="lab" style="font-size:17px">{role}</span></div>'
+                 f'<div style="margin-top:10px;height:130px;border-radius:18px;background:{c};border:{"2px solid #d9dee7" if c=="#FFFFFF" else "none"};position:relative">'
+                 f'<span class="a" style="left:16px;bottom:14px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:15px;letter-spacing:2px;color:{tc}">{c}</span></div></div>')
+        mids.append(x + w / 2); x += w + gap
+    fw, fg = 292, 18; tx = [fw / 2 + k * (fw + fg) for k in range(3)]
+    lines = ''.join(f'<path d="M{m} 176 C{m} 236,{t} 226,{t} 280" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="6 6"/><circle cx="{m}" cy="176" r="6" fill="{INK}"/><circle cx="{t}" cy="280" r="8" fill="#fff" stroke="{INK}" stroke-width="3"/>' for m, t in zip(mids, tx))
+    fl = ''.join(fly(n, fw) for n in ['fl-persian', 'ss-restock', 'ss-student'])
     return f'''<div class="col"><div><div class="ey">01 · COLOURS</div><div class="h">{H("Pick your colours<br>once")}</div>
-<div class="p">Choose two or three and use them on every post. One set, doing every job:</div></div>
-<div style="position:relative;height:720px">{bars}
-<div class="a" style="left:0;top:360px;display:flex;gap:{g}px">{''.join(tiles)}</div>
-<svg class="a" style="left:0;top:0;overflow:visible;z-index:3" width="912" height="720">{lines}</svg></div></div>'''
+<div class="p">Scents &amp; Spice sticks to navy, white and one bright blue, so every post looks like them.</div></div>
+<div><div style="position:relative;height:650px">{bars}
+<div class="a" style="left:0;top:286px;display:flex;gap:{fg}px">{fl}</div>
+<svg class="a" style="left:0;top:0;overflow:visible;z-index:3" width="912" height="650">{lines}</svg></div>
+<div class="lab" style="font-size:19px;margin-top:6px">Real client work by DANAG STUDIO for Scents &amp; Spice.</div></div></div>'''
 slides.append(s3)
 
-# 4 fonts: two specimen cards + three posts using them
-AH = ('AH', "AMA'S HAIR STUDIO"); PL, PU, RO = '#f8e1e8', '#4a1838', '#d9577f'
-def spec_card(bg, fg, bd, w, lab, name, sample, ac):
-    return (f'<div style="position:relative;height:330px;border-radius:30px;background:{bg};border:2px solid {bd};padding:30px 34px;color:{fg}">'
-            f'<div class="a" style="right:26px;top:26px">{small_arrow(fg)}</div>'
-            f'<div style="font-weight:{w};font-size:120px;letter-spacing:-4px;line-height:1">Aa</div>'
-            f'<div style="margin-top:18px;font-weight:900;font-size:18px;letter-spacing:3px;color:{ac}">{lab}</div>'
-            f'<div style="margin-top:6px;font-weight:{w};font-size:30px">{name}</div>'
-            f'<div class="a" style="left:34px;bottom:28px;font-weight:{w};font-size:22px;opacity:.75">{sample}</div></div>')
-slides.append(lambda i, T: f'''<div class="col"><div><div class="ey">02 · FONTS</div><div class="h">{H("Two fonts.<br>Every post")}</div>
-<div class="p">One bold font for headlines, one plain font for the details. Never a new font for each post.</div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
-{spec_card(INK, '#fff', INK, 900, 'HEADLINES', 'Montserrat Black', 'Knotless braids.', GOLD)}
-{spec_card('#fff', INK, INK, 500, 'BODY TEXT', 'Montserrat Medium', 'Book · 000 000 0000', '#a87c00')}</div>
-<div style="display:flex;gap:18px">
-{tile(292, 250, PL, PU, RO, 'Knotless', 'braids.', 'Book · 000 000 0000', AH, PU, PL)}
-{tile(292, 250, PU, '#fff', '#f29bb8', 'Silk', 'press.', 'From Friday', AH, PL, PU)}
-{tile(292, 250, PL, PU, RO, 'Wig', 'install.', 'Walk-ins welcome', AH, PU, PL)}</div></div>''')
+# 4 fonts: Maison Yusif headlines boxed
+slides.append(lambda i, T: f'''<div class="col"><div><div class="ey">02 · FONTS</div><div class="h">{H("One headline style.<br>Every post")}</div>
+<div class="p">Maison Yusif uses the same tall, bold capitals for every headline, with one plain font for the details.</div></div>
+<div><div style="display:flex;gap:18px">
+{fly('my-beast-nj', 292, [(.04, .225, .97, .555)])}{fly('my-tamale', 292, [(.13, .165, .87, .25)])}{fly('my-dallas', 292, [(.13, .35, .61, .59)])}</div>
+<div style="display:flex;align-items:center;gap:14px;margin-top:30px"><span class="pill" style="background:{GOLD}">Same font</span><span class="pill" style="background:{INK};color:#fff">Same weight</span><span class="pill" style="border:2px solid {INK};padding:8px 24px">Same colour</span></div>
+<div class="lab" style="font-size:19px;margin-top:18px">Real client work by DANAG STUDIO for Maison Yusif.</div></div></div>''')
 
-# 5 logo: same spot, gold dashed frames and a guide line
-TT = ('TT', 'TAMALE THREADS'); RU, SA, DK = '#a4471f', '#f2e4d3', '#2b1409'
+# 5 logo: Maison Yusif logo top centre, with a guide line
 def s5(i, T):
-    fr = '<div class="a" style="left:8px;bottom:8px;width:188px;height:50px;border:3px dashed #FFC107;border-radius:10px;z-index:4"></div>'
-    ts = [tile(292, 365, RU, '#fff8ef', '#ffd2a8', 'Smocks', 'made to fit.', 'Measured by hand', TT, SA, DK, logo_pos='bottom'),
-          tile(292, 365, SA, DK, RU, 'Kaftans', 'for Eid.', 'Order by the 20th', TT, DK, SA, logo_pos='bottom'),
-          tile(292, 365, RU, '#fff8ef', '#ffd2a8', 'Alterations', 'in 2 days.', 'Mon to Sat', TT, SA, DK, logo_pos='bottom')]
-    ts = [f'<div style="position:relative">{t}{fr}</div>' for t in ts]
+    ex = lambda x: (x - .027) / .946  # exclyusif is slightly narrower than 4:5, so cover crops its sides
     return f'''<div class="col"><div><div class="ey">03 · LOGO</div><div class="h">{H("Give your logo<br>one home")}</div>
-<div class="p">Pick one corner and one size, then keep it there. People learn exactly where to look.</div></div>
-<div><div style="position:relative;display:flex;gap:18px">{''.join(ts)}
-<div class="a" style="left:-20px;right:-20px;top:332px;border-top:2px dashed {INK};opacity:.45;z-index:5"></div></div>
-<div style="display:flex;align-items:center;gap:16px;margin-top:34px"><span class="pill" style="background:{GOLD}">Same spot</span><span class="pill" style="background:{INK};color:#fff">Same size</span><span class="lab">on every single post.</span></div></div></div>'''
+<div class="p">Top and centre, every time. People learn where to look, and the brand is seen before the offer.</div></div>
+<div><div style="position:relative;display:flex;gap:18px">
+{fly('my-exclyusif', 292, [(ex(.35), .025, ex(.65), .1)])}{fly('my-xmas', 292, [(.37, .025, .63, .155)])}{fly('my-100k', 292, [(.39, .02, .61, .125)])}
+<div class="a" style="left:-24px;right:-24px;top:26px;border-top:2px dashed {INK};opacity:.5"></div></div>
+<div style="display:flex;align-items:center;gap:14px;margin-top:30px"><span class="pill" style="background:{GOLD}">Same spot</span><span class="pill" style="background:{INK};color:#fff">Every post</span><span class="lab">Top and centre.</span></div>
+<div class="lab" style="font-size:19px;margin-top:18px">Real client work by DANAG STUDIO for Maison Yusif.</div></div></div>'''
 slides.append(s5)
 
-# 6 layout: template wireframe -> two posts
-FS = ('FS', 'FRESH SQUEEZE'); FG = '#1d3b27'
+# Kofi's Kitchen (concept) built from real food photos
+JOL, WAK, KEL, POT = [u(PH / f'{n}.jpg') for n in (17952748, 32612769, 12362284, 36707708)]
+def kk_post(w, h, img, l1, l2, price, pos='center'):
+    k = w / 268
+    return (f'<div style="position:relative;width:{w}px;height:{h}px;border-radius:{16*k}px;overflow:hidden;background:{G};box-shadow:0 14px 32px rgba(10,22,48,.18)">'
+            f'<img src="{img}" class="a" style="left:0;top:0;width:100%;height:58%;object-fit:cover;object-position:{pos}">'
+            f'<div class="a" style="left:{12*k}px;top:{12*k}px;width:{30*k}px;height:{30*k}px;border-radius:50%;background:{G};color:{OR};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:{12*k}px;border:{2*k}px solid {CR}">KK</div>'
+            f'<div class="a" style="left:{16*k}px;top:{h*.58+14*k}px;font-weight:900;font-size:{28*k}px;line-height:1;letter-spacing:{-1*k}px;color:{CR}">{l1}<br><span style="color:{OR}">{l2}</span></div>'
+            f'<div class="a" style="left:{16*k}px;bottom:{14*k}px;padding:{5*k}px {12*k}px;border-radius:{20*k}px;background:{OR};color:{G};font-weight:900;font-size:{12*k}px">{price}</div>'
+            f'<div class="a" style="right:{14*k}px;bottom:{18*k}px;font-weight:600;font-size:{9.5*k}px;color:{CR};opacity:.8">000 000 0000</div></div>')
+
+# 6 layout: template -> two real-photo posts
 def s6(i, T):
-    blk = lambda t, y, h, w='calc(100% - 36px)': f'<div class="a" style="left:18px;top:{y}px;width:{w};height:{h}px;border-radius:10px;background:#eef1f5;border:1.5px dashed #9aa4b6;display:flex;align-items:center;padding-left:14px;font-weight:700;font-size:15px;color:#6b7488">{t}</div>'
-    tpl = (f'<div style="position:relative;width:268px;height:335px;border-radius:18px;border:2px solid {INK};background:#fff">'
-           + blk('Logo', 16, 34, '130px') + blk('Headline', 64, 44) + blk('Line two', 114, 34, '150px') + blk('Picture', 162, 106) + blk('Price', 282, 36, '110px') + '</div>')
-    p = lambda a, b, pr, c1, c2: tile(268, 335, FG, '#fff', c1, a, b, '', FS, GOLD, FG,
-        extra=orb(c1, c2, .85) + f'<div class="a" style="left:16px;bottom:16px;padding:7px 16px;border-radius:20px;background:{GOLD};color:{FG};font-weight:900;font-size:15px;z-index:2">{pr}</div>')
+    blk = lambda t, y, h, w='calc(100% - 32px)', x=16: f'<div class="a" style="left:{x}px;top:{y}px;width:{w};height:{h}px;border-radius:10px;background:#eef1f5;border:1.5px dashed #9aa4b6;display:flex;align-items:center;padding-left:12px;font-weight:700;font-size:15px;color:#6b7488">{t}</div>'
+    tpl = (f'<div style="position:relative;width:268px;height:335px;border-radius:16px;border:2px solid {INK};background:#fff">'
+           + blk('Picture', 12, 170) + blk('Headline', 208, 40) + blk('Line two', 254, 26, '120px') + blk('Price', 292, 30, '90px') + '</div>')
     arr = f'<svg width="40" height="40" viewBox="0 0 40 40"><path d="M6 20 H32 M23 11 L32 20 L23 29" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    cap = lambda t: f'<div class="lab" style="margin-top:18px;text-align:center">{t}</div>'
+    cap = lambda t: f'<div class="lab" style="margin-top:16px;text-align:center">{t}</div>'
     return f'''<div class="col"><div><div class="ey">04 · LAYOUT</div><div class="h">{H("Build one template,<br>swap the words")}</div>
-<div class="p">Keep the grid the same. Only the words, prices and pictures change, so posting takes minutes.</div></div>
-<div style="display:flex;align-items:center;justify-content:space-between">
-<div>{tpl}{cap('The template')}</div>{arr}<div>{p('Fresh', 'mango.', 'GH₵ 25', '#ffc93c', '#f29a05')}{cap('Post one')}</div>{arr}<div>{p('Cool', 'watermelon.', 'GH₵ 20', '#ff6f8e', '#e0244f')}{cap('Post two')}</div></div></div>'''
+<div class="p">Keep the grid the same. Only the photo, words and price change, so a new post takes minutes.</div></div>
+<div><div style="display:flex;align-items:center;justify-content:space-between">
+<div>{tpl}{cap('The template')}</div>{arr}<div>{kk_post(268, 335, JOL, 'Jollof', 'Friday.', 'GH₵ 60')}{cap('Post one')}</div>{arr}<div>{kk_post(268, 335, WAK, 'Waakye', 'special.', 'GH₵ 45', 'center 55%')}{cap('Post two')}</div></div>
+<div class="lab" style="font-size:19px;margin-top:26px">Kofi's Kitchen is a concept. Food photos: Pexels.</div></div></div>'''
 slides.append(s6)
 
-# 7 example: the same shop, two feeds (before/after from the approved designs)
-t1 = OLD['tips'][0]
+# 7 example: the same shop, two feeds, real photos in both
+def grid(tiles, bgc='#fff'):
+    hd = (f'<div class="a" style="left:22px;top:20px;width:40px;height:40px;border-radius:50%;background:{G};color:{OR};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px">KK</div>'
+          f'<div class="a" style="left:74px;top:21px;color:#1d1d1d;font-weight:800;font-size:16px">Kofi\'s Kitchen</div><div class="a" style="left:74px;top:42px;color:#8a8a8a;font-weight:500;font-size:12px">@kofiskitchen · Osu</div>')
+    pos = [(22, 78), (205, 78), (22, 290), (205, 290)]
+    return f'<div style="width:400px;height:500px;position:relative;overflow:hidden;font-family:M;background:{bgc}">{hd}' + ''.join(f'<div class="a" style="left:{x}px;top:{y}px">{t}</div>' for (x, y), t in zip(pos, tiles)) + '</div>'
+def bt(bg, inner): return f'<div style="position:relative;width:173px;height:202px;border-radius:6px;overflow:hidden;background:{bg}">{inner}</div>'
+img = lambda src, css: f'<img src="{src}" class="a" style="object-fit:cover;{css}">'
+before = grid([
+    bt('#e53935', img(JOL, 'left:40px;top:70px;width:110px;height:110px;border-radius:50%;border:4px solid #ffeb3b') + '<div class="a" style="left:10px;top:10px;font-family:\'DejaVu Sans\';font-weight:bold;font-size:22px;color:#ffeb3b;line-height:1">JOLLOF<br>FRIDAY!!!</div>'),
+    bt('#7b1fa2', img(WAK, 'inset:0;width:100%;height:100%;opacity:.55') + '<div class="a" style="left:10px;top:12px;font-family:\'DejaVu Serif\';font-style:italic;font-size:24px;color:#fff">Waakye<br>combo</div>'),
+    bt('#26c6da', img(KEL, 'right:10px;bottom:10px;width:88px;height:112px;transform:rotate(8deg)') + '<div class="a" style="left:8px;top:10px;font-family:\'DejaVu Sans Mono\';font-size:18px;color:#e91e63;font-weight:bold">NEW:<br>Kelewele</div><div class="a" style="left:8px;top:60px;font-family:\'DejaVu Sans\';font-size:10px;color:#333">spicy &amp; sweet</div>'),
+    bt('#6d4c41', img(POT, 'left:0;top:0;width:100%;height:60%') + '<div class="a" style="left:10px;bottom:34px;font-family:\'DejaVu Serif\';font-weight:bold;font-size:22px;color:#64b5f6">Order now!</div><div class="a" style="left:10px;bottom:12px;font-size:10px;color:#cddc39;font-weight:700">000 000 0000</div>')])
+after = grid([kk_post(173, 202, JOL, 'Jollof', 'Friday.', 'GH₵ 60'), kk_post(173, 202, WAK, 'Waakye', 'special.', 'GH₵ 45', 'center 55%'),
+              kk_post(173, 202, KEL, 'Hot', 'kelewele.', 'GH₵ 20'), kk_post(173, 202, POT, 'Order', 'today.', 'GH₵ 60', 'center 60%')])
 card = lambda html: f'<div style="width:440px;height:550px;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 20px 44px rgba(10,22,48,.18)"><div style="position:absolute;left:0;top:0;width:400px;height:500px;transform:scale(1.1);transform-origin:0 0">{html}</div></div>'
 slides.append(lambda i, T: f'''<div class="col"><div><div class="ey">EXAMPLE</div><div class="h">{H("Same shop,<br>two feeds")}</div>
-<div class="p">Left, a new look on every post. Right, one look. Which one would you trust with your order?</div></div>
-<div style="display:flex;justify-content:space-between">
-<div>{card(t1['before'])}<div style="display:flex;gap:14px;align-items:center;margin-top:22px"><span class="pill" style="border:2px solid {INK};padding:8px 24px">Before</span><span class="lab">Four posts, four shops.</span></div></div>
-<div>{card(t1['after'])}<div style="display:flex;gap:14px;align-items:center;margin-top:22px"><span class="pill" style="background:{GOLD}">After</span><span class="lab">One brand at a glance.</span></div></div>
-</div></div>''')
+<div class="p">Same food, same photos. Left, a new look on every post. Right, one look. Which would you order from?</div></div>
+<div><div style="display:flex;justify-content:space-between">
+<div>{card(before)}<div style="display:flex;gap:14px;align-items:center;margin-top:22px"><span class="pill" style="border:2px solid {INK};padding:8px 24px">Before</span><span class="lab">Four posts, four shops.</span></div></div>
+<div>{card(after)}<div style="display:flex;gap:14px;align-items:center;margin-top:22px"><span class="pill" style="background:{GOLD}">After</span><span class="lab">One brand at a glance.</span></div></div></div>
+<div class="lab" style="font-size:19px;margin-top:22px">Kofi's Kitchen is a concept. Food photos: Pexels.</div></div></div>''')
 
 # 8 recap + CTA
 ic = lambda k: f'<span style="width:52px;height:52px;border-radius:50%;background:{GOLD};display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="28" height="28" style="color:{INK}">{IC[k]}</svg></span>'
