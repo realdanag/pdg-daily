@@ -19,6 +19,7 @@
 - 18 · 2026-12-25 · Festive greetings that still sell (Christmas and New Year greeting posts)
 - 19 · 2026-12-28 · New Year prices, zero panic (announcing price changes)
 - 20 · 2026-12-30 · Thank-you posts they remember (year-end customer thank-you posts)
+- 21 · 2027-01-01 · One business, one look (consistency across posts)
 # Backlog ideas (use in any order, add more):
 - Visual hierarchy: what to read first
 - Choosing a colour palette for your brand
@@ -27,4 +28,4 @@
 
 # December theme (rest of 2026): festive tips only. Relax, enjoy, have fun this Christmas; businesses: put out offers and festive sales (we design the visuals).
 # Saved for January 2027:
-- One business, one look (consistency across posts) — already built in edu-posts/13 (navy) and edu-posts/13x (red/green)
+- (used as tip 21 on 2027-01-01, navy version from edu-posts/13)
