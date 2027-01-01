@@ -18,6 +18,10 @@ t = np.clip((mn - 212) / (232 - 212), 0, 1); a = a * (1 - t) + 255 * t
 ph = Image.fromarray(a.clip(0, 255).astype(np.uint8))
 s = 1440 / ph.height; ph = ph.resize((round(ph.width * s), 1440), Image.LANCZOS)
 cv = Image.new('RGB', (1080, 1350), 'white'); cv.paste(ph, (160, 60))
+c = np.asarray(cv).astype(np.float32); mn = c.min(axis=2); sat = c.max(axis=2) - mn
+yy, xx = np.mgrid[0:1350, 0:1080]; zone = (yy < 165) | (xx > 985) & (yy < 440)
+w = zone & (sat < 14) & (mn > 185); c[w] = 255
+cv = Image.fromarray(c.astype(np.uint8))
 cv.save(D / 'cover-bg.png')
 pn = Image.open(D / 'cover-photo-navy.jpg').convert('RGB')
 pn = ImageEnhance.Contrast(pn).enhance(1.05); pn = ImageEnhance.Sharpness(pn).enhance(1.2)
